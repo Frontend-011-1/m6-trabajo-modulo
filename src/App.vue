@@ -39,13 +39,20 @@ const handleSubmit = () => {
   libros.value.push(newBook)
   console.log('libro agregado exitosamente')
 }
+
+// para eliminar libro
+const handleDelete = (id) => {
+  console.log(`Intentando eliminar libro con id ${id}`)
+  libros.value = libros.value.filter(libro => libro.id !== id)
+}
 </script>
 
 <template>
   <main class="container my-4">
     <div class="row row-cols-md-4 g-2" v-if="libros.length">
       <div class="col" v-for="libro in libros" :key="libro.id">
-        <Libro />
+        <!-- libro es el nombre de la 'prop' -->
+        <Libro :libroProp="libro" @delete="handleDelete" />
       </div>
     </div>
     <div v-else>

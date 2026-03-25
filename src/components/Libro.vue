@@ -1,36 +1,50 @@
 <script setup>
 import { computed } from 'vue'
+import { Icon } from '@iconify/vue';
 
-const libro = {
-  id: 14136028,
-  title: "Harry Potter and the sorcerer's stone",
-  image: "https://covers.openlibrary.org/b/id/8345853-M.jpg",
-  price: 29.99,
-  stock: 12,
-  authors: [
-    {
-      id: 14136020,
-      name: "J. K. Rowling"
-    }
-  ],
-  rating: {
-    average: 0.8939999938011169
+// property - properties
+const props = defineProps({
+  libroProp: {
+    type: Object,
+    required: true
   }
+})
+
+// evento personalizado para pedirle a App.vue que elimine al libro
+const emit = defineEmits(['delete'])
+
+const handleDelete = () => {
+  emit('delete', props.libroProp.id)
 }
 
-const mensajeStock = computed(() => libro.stock ? `Hay ${libro.stock} libros en stock` : 'No hay libros en stock') 
+const mensajeStock = computed(() => props.libroProp.stock ? `Hay ${props.libroProp.stock} libros en stock` : 'No hay libros en stock') 
 </script>
 
 <template>
-  <div class="card">
-    <img :src="libro.image" class="card-img-top" :alt="`Imagen del libro ${libro.title}`" v-if="libro.image">
+  <div class="card h-100">
+    <!-- TODO: crear imagen por defecto para libros sin portada -->
+    <img :src="props.libroProp.image ? props.libroProp.image : 'https://covers.openlibrary.org/b/id/2520429-M.jpg'"
+      class="card-img-top" :alt="`Imagen del libro ${props.libroProp.title}`">
     <div class="card-body">
-      <h5 class="card-title">{{ libro.title }}</h5>
-      <p class="card-text">{{ libro.price }}</p>
+      <h5 class="card-title">{{ props.libroProp.title }}</h5>
+      <p class="card-text">{{ props.libroProp.price }}</p>
+
+    </div>
+    <div class="card-footer bg-transparent border-top-0">
       <p class="small">{{ mensajeStock }}</p>
-      <a href="#" class="btn btn-primary">Ver detalle</a>
+      <div class="d-flex justify-content-between">
+        <a href="#" class="btn btn-primary">Ver detalle</a>
+        <button class="btn btn-danger" @click="handleDelete">
+          <Icon icon="lucide:trash-2" width="24" height="24" />
+        </button>
+      </div>
     </div>
   </div>
 </template>
 
-<style scoped></style>
+<style scoped>
+img {
+  height: 450px;
+  object-fit: cover;
+}
+</style>
