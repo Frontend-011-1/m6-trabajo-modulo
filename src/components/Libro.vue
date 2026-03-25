@@ -3,6 +3,7 @@ const libro = {
   id: 14136028,
   title: "Harry Potter and the sorcerer's stone",
   image: "https://covers.openlibrary.org/b/id/8345853-M.jpg",
+  price: 29.99,
   authors: [
     {
       id: 14136020,
@@ -16,8 +17,13 @@ const libro = {
 </script>
 
 <template>
-  <div>
-
+  <div class="card">
+    <img :src="libro.image" class="card-img-top" :alt="`Imagen del libro ${libro.title}`" v-if="libro.image">
+    <div class="card-body">
+      <h5 class="card-title">{{ libro.title }}</h5>
+      <p class="card-text">{{ libro.price }}</p>
+      <a href="#" class="btn btn-primary">Ver detalle</a>
+    </div>
   </div>
 </template>
 
