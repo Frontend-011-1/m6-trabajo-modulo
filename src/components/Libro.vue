@@ -33,7 +33,8 @@ const mensajeStock = computed(() => props.libroProp.stock ? `Hay ${props.libroPr
     <div class="card-footer bg-transparent border-top-0">
       <p class="small">{{ mensajeStock }}</p>
       <div class="d-flex justify-content-between">
-        <a href="#" class="btn btn-primary">Ver detalle</a>
+        <RouterLink class="btn btn-primary" :to="{ name: 'DetalleLibro', params: { id: props.libroProp.id } }">Ver detalle
+        </RouterLink>
         <button class="btn btn-danger" @click="handleDelete">
           <Icon icon="lucide:trash-2" width="24" height="24" />
         </button>

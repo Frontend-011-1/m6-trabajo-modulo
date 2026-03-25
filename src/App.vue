@@ -1,92 +1,29 @@
 <script setup>
-import { ref } from 'vue'
-import Libro from './components/Libro.vue';
-import librosJson from '@/data/libros.json'
 
-const libros = ref([])
-libros.value = librosJson
-
-const titulo = ref('')
-const autor = ref('')
-const precio = ref(0)
-const stock = ref(0)
-
-const addStock = () => {
-  stock.value++
-}
-
-const removeStock = () => {
-  if (stock.value > 0) {
-    stock.value--
-  }
-}
-
-const handleSubmit = () => {
-  const newBook =
-  {
-    id: crypto.randomUUID(),
-    title: titulo.value,
-    authors: [
-      {
-        name: autor.value
-      }
-    ],
-    price: precio.value,
-    stock: stock.value
-  }
-
-
-  libros.value.push(newBook)
-  console.log('libro agregado exitosamente')
-}
-
-// para eliminar libro
-const handleDelete = (id) => {
-  console.log(`Intentando eliminar libro con id ${id}`)
-  libros.value = libros.value.filter(libro => libro.id !== id)
-}
 </script>
 
 <template>
-  <main class="container my-4">
-    <div class="row row-cols-md-4 g-2" v-if="libros.length">
-      <div class="col" v-for="libro in libros" :key="libro.id">
-        <!-- libro es el nombre de la 'prop' -->
-        <Libro :libroProp="libro" @delete="handleDelete" />
+  <nav class="navbar navbar-expand-lg bg-body-tertiary">
+    <div class="container-fluid">
+      <a class="navbar-brand" href="#">Navbar</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
+        aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav">
+          <li class="nav-item">
+            <RouterLink class="nav-link" active-class="active" :to="{ name: 'Home' }">Home</RouterLink>
+          </li>
+          <li class="nav-item">
+            <RouterLink class="nav-link" active-class="active" :to="{ name: 'Libros' }">Libros</RouterLink>
+          </li>
+        </ul>
       </div>
     </div>
-    <div v-else>
-      <h2>No hay libros disponibles</h2>
-      <h3>😞</h3>
-    </div>
-    <hr>
-    <div>
-      <form @submit.prevent="handleSubmit">
-        <div class="mb-3">
-          <label for="titulo" class="form-label">Título</label>
-          <input type="text" name="titulo" id="titulo" class="form-control" v-model="titulo">
-        </div>
-        <div class="mb-3">
-          <label for="autor" class="form-label">Autor</label>
-          <input type="text" name="autor" id="autor" class="form-control" v-model="autor">
-        </div>
-        <div class="mb-3">
-          <label for="precio" class="form-label">Precio</label>
-          <input type="number" name="precio" id="precio" class="form-control" v-model="precio">
-        </div>
-        <div class="mb-3">
-          <label for="stock" class="form-label">Stock</label>
-          <div class="d-flex align-items-center">
-            <button type="button" @click="removeStock" class="btn btn-secondary btn-sm">-</button>
-            <p class="mx-2 my-0">{{ stock }}</p>
-            <button type="button" @click="addStock" class="btn btn-secondary btn-sm">+</button>
-          </div>
-        </div>
-        <div>
-          <button type="submit" class="btn btn-primary">Agregar libro</button>
-        </div>
-      </form>
-    </div>
+  </nav>
+  <main class="container my-4">
+    <RouterView />
   </main>
 </template>
 
